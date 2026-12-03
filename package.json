@@ -1,0 +1,95 @@
+{
+	"name": "@akcodeworks/formy",
+	"version": "0.0.1",
+	"description": "Superforms-style submission hooks for SvelteKit remote forms.",
+	"author": "AK CodeWorks",
+	"license": "UNLICENSED",
+	"homepage": "https://github.com/akcodeworks/formy#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/akcodeworks/formy.git"
+	},
+	"bugs": {
+		"url": "https://github.com/akcodeworks/formy/issues"
+	},
+	"keywords": [
+		"svelte",
+		"sveltekit",
+		"remote-functions",
+		"forms"
+	],
+	"files": [
+		"dist",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*"
+	],
+	"type": "module",
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"sideEffects": [
+		"**/*.css"
+	],
+	"types": "./dist/index.d.ts",
+	"svelte": "./dist/index.js",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"svelte": "./dist/index.js"
+		}
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "npm run build:web && npm run build:app",
+		"build:web": "vite build",
+		"run:web": "node build/index.js",
+		"build:app": "svelte-kit sync && svelte-package && publint",
+		"publish:app": "npm publish",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"prepack": "npm run build:app",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"test:unit": "vitest",
+		"test": "npm run test:unit -- --run"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@mdsvex/plugin-anchors": "^0.1.0",
+		"@mdsvex/prettier-plugin": "^0.1.0",
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/package": "^3.0.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^26",
+		"eslint": "^10.15.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.14.0",
+		"mdsvex": "1.0.1",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.1.1",
+		"publint": "^0.3.25",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.2",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.0",
+		"zod": "^4.6.7"
+	},
+	"peerDependencies": {
+		"@sveltejs/kit": "^3.2.0",
+		"svelte": "^5.0.0"
+	},
+	"allowScripts": {
+		"fsevents@2.3.3": true
+	}
+}

@@ -1,0 +1,101 @@
+<script>
+	import InstallCommand from './InstallCommand.svelte';
+	import Playground from './Playground.svelte';
+</script>
+
+## Installation
+
+In a SvelteKit app with [remote functions enabled](https://svelte.dev/docs/kit/remote-functions), install Formy from npm.
+
+<InstallCommand />
+
+## Quick start
+
+### `profile.remote.ts`
+
+Define the schema and handler on the remote form.
+
+```ts
+import { form } from '$app/server';
+import { z } from 'zod';
+
+export const saveProfile = form(
+	z.object({ name: z.string().trim().min(1, 'Enter your name') }),
+	({ name }) => ({ message: `Saved ${name}` })
+);
+```
+
+### `+page.svelte`
+
+Pass the remote form to Formy and spread the result onto your form.
+
+```svelte
+<script lang="ts">
+	import { Formy } from '@akcodeworks/formy';
+	import { saveProfile } from './profile.remote';
+
+	let message = $state('');
+	const form = new Formy({
+		form: saveProfile,
+		onSuccess: ({ result }) => {
+			message = result?.message ?? '';
+		}
+	});
+</script>
+
+<form {...form}>
+	<label>
+		Name
+		<input {...form.fields.name.as('text')} />
+	</label>
+	<button disabled={form.pending > 0}>Save</button>
+	<p role="status">{form.firstIssue?.message || message}</p>
+</form>
+```
+
+## Lifecycle hooks
+
+| Hook                                          | When it runs                                                                                          |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `onSubmit({ form })`                          | Before the request. Return `false` to cancel.                                                         |
+| `onSuccess({ form, result })`                 | After a successful submission.                                                                        |
+| `onFail({ form, issues })`                    | When SvelteKit reports validation issues. Use `invalid(...)` to add issues from your handler.         |
+| `onError({ form, error })`                    | When submission, `onSubmit`, or `updates` throws. A request or refresh can fail after a server write. |
+| `onHookError({ form, hook, error, outcome })` | When `onSuccess`, `onFail`, or `onFinally` throws. The original outcome is available.                 |
+| `onFinally({ form, status })`                 | After an enhanced attempt. The status is `success`, `fail`, `error`, or `cancelled`.                  |
+
+Hooks can be async. Their `form` argument is the native enhance callback instance with a mounted `element`. Browser validation and SvelteKit preflight can stop a submission before a hook runs. With JavaScript off, the form still posts to the remote function.
+
+## The form API
+
+Use the same SvelteKit API directly on Formy. This includes `fields`, `result`, `pending`, `submitted`, `element`, `validate()`, `preflight(schema)`, `submit().updates(...)`, `enhance()`, and `for(id)`.
+
+- `errors` reads all field issues. `firstIssue` returns the first issue, including its field path.
+- `dirty` tracks whether any field has been edited since mount or reset. Edits that restore the original value still count.
+- `resetOnSuccess: false` keeps values after success.
+- `updates({ form })` returns the queries or optimistic updates to apply with the submission.
+
+Call `form.submitEnhanced()` to trigger browser validation and the Formy hooks. You can pass a submit button to include its value and overrides. Use `onFinally` to read the outcome.
+
+`form.submit()` runs the native submission without calling Formy's hooks. Formy limits these direct calls and enhanced attempts to one active submission per remote form. Another enhanced attempt reports `cancelled`. Another direct call resolves to `false`.
+
+Use `form.enhance(callback)` when you want to handle the submission yourself. The original remote form is also available as `form.form`.
+
+## Keyed forms
+
+If your schema contains an `id`, use `form.for(id)` to get the native keyed instance. Wrap that instance if the row needs its own Formy hooks.
+
+```ts
+const row = new Formy({
+	form: updateItem.for(item.id),
+	onSuccess: ({ result }) => {
+		message = result?.message ?? '';
+	}
+});
+```
+
+## Playground
+
+Submit a name, or submit the field empty to see what a validation failure looks like.
+
+<Playground />
