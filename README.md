@@ -105,34 +105,12 @@ npm run check
 npm test
 ```
 
-## Build and release
+## Build locally
 
-| Command               | What it does                                                                    |
-| --------------------- | ------------------------------------------------------------------------------- |
-| `npm run build:web`   | Builds the docs and playground into `build/`.                                   |
-| `npm run run:web`     | Starts the built docs server. Set `HOST` and `PORT` to change where it listens. |
-| `npm run build:app`   | Builds and checks the npm package in `dist/`.                                   |
-| `npm run publish:app` | Rebuilds the package and publishes `@akcodeworks/formy` to npm.                 |
+| Command             | What it does                                                                    |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `npm run build:web` | Builds the docs and playground into `build/`.                                   |
+| `npm run run:web`   | Starts the built docs server. Set `HOST` and `PORT` to change where it listens. |
+| `npm run build:app` | Builds and checks the npm package in `dist/`.                                   |
 
 Deploy the docs as a [Node server](https://svelte.dev/docs/kit/adapter-node). Set `ORIGIN` to the public URL when deploying behind a proxy so the playground can submit to the same origin.
-
-### Publish from GitHub
-
-The workflow in `.github/workflows/publish.yml` publishes stable GitHub releases. Use a tag like `v0.0.2` to publish version `0.0.2` on npm. The workflow sets the package and lockfile versions in its checkout.
-
-1. Push the project to `AKCodeWorks/formy` and confirm that your npm account can publish under `@akcodeworks`. Review the package license before releasing it.
-2. Before the first release, [enable 2FA on your npm account](https://docs.npmjs.com/configuring-two-factor-authentication/). In a local terminal using Node 24, run `npm login` and `npm run publish:app`, then complete the publish prompt in your browser. This creates the package so you can configure its trusted publisher. You don't need an npm access token in GitHub.
-3. In the npm package's **Settings → Trusted publishing**, add a GitHub Actions publisher with these values.
-
-   | Field                | Value                |
-   | -------------------- | -------------------- |
-   | Organization or user | `AKCodeWorks`        |
-   | Repository           | `formy`              |
-   | Workflow filename    | `publish.yml`        |
-   | Environment          | Leave blank          |
-   | Allowed actions      | Enable `npm publish` |
-
-4. Publish a GitHub release with an unused version tag, such as `v0.0.2`. The first OIDC publish needs to succeed within two days of creating the trusted publisher.
-5. After the OIDC release succeeds, you can turn on **Require two-factor authentication and disallow tokens** in the package's publishing settings.
-
-Use `npm run publish:app -- --dry-run` to inspect the npm tarball before releasing. See [npm's trusted publishing guide](https://docs.npmjs.com/trusted-publishers/) for the registry settings.
