@@ -118,10 +118,10 @@ Deploy the docs as a [Node server](https://svelte.dev/docs/kit/adapter-node). Se
 
 ### Publish from GitHub
 
-The workflow in `.github/workflows/publish.yml` publishes stable GitHub releases. It rejects a tag that differs from the version in `package.json`. For example, version `0.0.2` uses tag `v0.0.2`.
+The workflow in `.github/workflows/publish.yml` publishes stable GitHub releases. Use a tag like `v0.0.2` to publish version `0.0.2` on npm. The workflow sets the package and lockfile versions in its checkout.
 
 1. Push the project to `akcodeworks/formy` and confirm that your npm account can publish under `@akcodeworks`. Review the package license before releasing it.
-2. For the first release, run `npm login` locally and then `npm run publish:app`. Complete the npm 2FA prompt. This creates the package so you can configure its trusted publisher. You don't need an npm access token in GitHub.
+2. Before the first release, [enable 2FA on your npm account](https://docs.npmjs.com/configuring-two-factor-authentication/). In a local terminal using Node 24, run `npm login` and `npm run publish:app`, then complete the publish prompt in your browser. This creates the package so you can configure its trusted publisher. You don't need an npm access token in GitHub.
 3. In the npm package's **Settings → Trusted publishing**, add a GitHub Actions publisher with these values.
 
    | Field                | Value                |
@@ -132,7 +132,7 @@ The workflow in `.github/workflows/publish.yml` publishes stable GitHub releases
    | Environment          | Leave blank          |
    | Allowed actions      | Enable `npm publish` |
 
-4. Bump `package.json` and the lockfile for the next version, then publish the matching GitHub release. Use a version that hasn't already been published to npm. The first OIDC publish needs to succeed within two days of creating the trusted publisher.
+4. Publish a GitHub release with an unused version tag, such as `v0.0.2`. The first OIDC publish needs to succeed within two days of creating the trusted publisher.
 5. After the OIDC release succeeds, you can turn on **Require two-factor authentication and disallow tokens** in the package's publishing settings.
 
 Use `npm run publish:app -- --dry-run` to inspect the npm tarball before releasing. See [npm's trusted publishing guide](https://docs.npmjs.com/trusted-publishers/) for the registry settings.
