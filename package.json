@@ -4,13 +4,13 @@
 	"description": "Superforms-style submission hooks for SvelteKit remote forms.",
 	"author": "AK CodeWorks",
 	"license": "UNLICENSED",
-	"homepage": "https://github.com/akcodeworks/formy#readme",
+	"homepage": "https://github.com/AKCodeWorks/formy#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/akcodeworks/formy.git"
+		"url": "https://github.com/AKCodeWorks/formy"
 	},
 	"bugs": {
-		"url": "https://github.com/akcodeworks/formy/issues"
+		"url": "https://github.com/AKCodeWorks/formy/issues"
 	},
 	"keywords": [
 		"svelte",

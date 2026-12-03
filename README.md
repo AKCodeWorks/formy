@@ -120,13 +120,13 @@ Deploy the docs as a [Node server](https://svelte.dev/docs/kit/adapter-node). Se
 
 The workflow in `.github/workflows/publish.yml` publishes stable GitHub releases. Use a tag like `v0.0.2` to publish version `0.0.2` on npm. The workflow sets the package and lockfile versions in its checkout.
 
-1. Push the project to `akcodeworks/formy` and confirm that your npm account can publish under `@akcodeworks`. Review the package license before releasing it.
+1. Push the project to `AKCodeWorks/formy` and confirm that your npm account can publish under `@akcodeworks`. Review the package license before releasing it.
 2. Before the first release, [enable 2FA on your npm account](https://docs.npmjs.com/configuring-two-factor-authentication/). In a local terminal using Node 24, run `npm login` and `npm run publish:app`, then complete the publish prompt in your browser. This creates the package so you can configure its trusted publisher. You don't need an npm access token in GitHub.
 3. In the npm package's **Settings → Trusted publishing**, add a GitHub Actions publisher with these values.
 
    | Field                | Value                |
    | -------------------- | -------------------- |
-   | Organization or user | `akcodeworks`        |
+   | Organization or user | `AKCodeWorks`        |
    | Repository           | `formy`              |
    | Workflow filename    | `publish.yml`        |
    | Environment          | Leave blank          |
